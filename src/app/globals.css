@@ -990,6 +990,10 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 26px; border-radius
 
 .site-footer { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding-block: 1.75rem; }
 
+/* SplitText line masks clip overflow; tight display line-heights would cut Fraunces italic descenders
+   ("thing.", "responsibility."). Extend the clip box down without moving the lines. */
+.split-line-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .orbit-badge svg, .pulse-dot::after, .scroll-cue i::after, .screen-fx, .door,

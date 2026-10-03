@@ -124,7 +124,8 @@ export function Motion() {
         $$("[data-lines]").forEach((el) => {
           const split = new SplitText(el, { type: "lines", mask: "lines", linesClass: "split-line" });
           gsap.from(split.lines, {
-            yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.1,
+            // 130 (not 110): the mask's clip box hangs 0.2em lower for descenders, so start fully below it
+            yPercent: 130, duration: 1.1, ease: "expo.out", stagger: 0.1,
             scrollTrigger: { trigger: el, start: "top 85%" },
           });
         });
