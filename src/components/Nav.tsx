@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X, Download } from "lucide-react";
+import { profile } from "@/content";
 
 const links = [
   ["about", "About"],
   ["work", "Work"],
+  ["web", "Web"],
   ["experience", "Experience"],
   ["recognition", "Recognition"],
   ["education", "Education"],
@@ -77,7 +79,8 @@ export function Nav() {
       <header className={`site-nav ${hidden && !open ? "is-hidden" : ""}`}>
         <nav className="nav-bar" aria-label="Primary">
           <a href="#top" className="nav-logo" onClick={() => setOpen(false)}>
-            Nabil<span>.</span>
+            <span>NHZ</span>
+            <em className="hide-sm">Case file EE-24</em>
           </a>
           <div className="nav-links">
             {links.map(([id, label]) => (
@@ -87,7 +90,8 @@ export function Nav() {
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <a href="/cv.pdf" target="_blank" rel="noreferrer" className="btn btn-solid btn-sm nav-cv">
+            <span className="nav-clock" aria-label="Local time in Depok"><i /> <span data-clock>--:--</span> WIB</span>
+            <a href={profile.cv} target="_blank" rel="noreferrer" className="btn btn-solid btn-sm nav-cv">
               CV <Download size={14} />
             </a>
             <button

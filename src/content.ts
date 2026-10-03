@@ -1,8 +1,9 @@
 // Single source of truth for the site. Every fact here is traceable:
-//   [CV]    public/cv.pdf
+//   [CV]    public/Nabil-Haniya-Zafri-CV.pdf
 //   [PAPER] public/artworker-paper.pdf (Eco-Power from Waste, team artWorker, 2025)
 //   [LIVE]  previous deployed site (nabilhaniyazafri.vercel.app)
 //   [IG]    instagram.com/nbl.zfr bio ("EE UI '24")
+//   [WEB]   live sites ordiva.my.id, adjaib-creation.vercel.app (freelance web work)
 // Do not add anything that can't be traced to one of these.
 
 export const profile = {
@@ -11,10 +12,10 @@ export const profile = {
   school: "Universitas Indonesia",
   location: "Depok, Indonesia",
   email: "nhaniya14@gmail.com",
-  cv: "/cv.pdf",
+  cv: "/Nabil-Haniya-Zafri-CV.pdf",
   // [CV] summary, lightly condensed
   intro:
-    "Electrical Engineering undergraduate at Universitas Indonesia with a strong interest in power systems, electrical equipment and data-driven problem solving.",
+    "Electrical Engineering undergraduate at Universitas Indonesia with a strong interest in power systems, electrical equipment and data-driven problem solving. On the side, I design and build landing pages.",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/nabilhaniyazafri" },
     { label: "Instagram", href: "https://www.instagram.com/nbl.zfr" },
@@ -41,11 +42,11 @@ export const education = {
   start: "2024-08-01",
   end: "2028-08-01",
   period: "Aug 2024 – Aug 2028 (expected)",
-  gpa: "3.71",
+  gpa: "3.64",
 };
 
 export const facts = [
-  { value: 3.71, decimals: 2, suffix: "", label: "GPA out of 4.00", sub: "Electrical Engineering, UI" },                          // [CV]
+  { value: 3.64, decimals: 2, suffix: "", label: "GPA out of 4.00", sub: "Electrical Engineering, UI" },                          // [CV]
   { value: 3, decimals: 0, suffix: "", label: "Divisions led", sub: "Publication, design & documentation · Elektro Charity 2025" }, // [CV]
   { value: 1, decimals: 0, suffix: " yr", label: "Of inactivity", sub: "before I revived MAN 2 Jakarta's robotics team" },        // [CV]
   { value: 2025, decimals: 0, suffix: "", label: "Favorable Idea", sub: "Innovation Idea Competition · PT Pertamina Hulu Energi" }, // [CV]
@@ -150,9 +151,34 @@ export const awards = [
   },
 ];
 
+// [WEB] landing pages I designed and built
+export const sites = [
+  {
+    name: "Ordiva",
+    kind: "Personal finance app · landing page",
+    blurb:
+      "Landing page for a personal finance web app I built: a 3D hero scene, scroll-triggered animation, and a savings simulator that runs right in the browser.",
+    stack: ["Next.js", "Tailwind CSS", "three.js"],
+    href: "https://ordiva.my.id",
+    url: "ordiva.my.id",
+    img: "/work/ordiva.png",
+  },
+  {
+    name: "Adjaib Creation",
+    kind: "Photography studio · client website",
+    blurb:
+      "Site for a graduation, wedding and portrait studio in Greater Jakarta. A 3D camera lens with a nine-blade iris opens as you scroll, into services, a gallery and one-tap booking.",
+    stack: ["React", "GSAP", "three.js"],
+    href: "https://adjaib-creation.vercel.app",
+    url: "adjaib-creation.vercel.app",
+    img: "/work/adjaib.png",
+  },
+];
+
 // [CV] skills; MATLAB/Simulink from [PAPER] + [LIVE]
 export const toolkit = [
   { group: "Technical", tone: "orange", items: ["Arduino", "Proteus", "Microsoft Excel", "MATLAB / Simulink"] },
+  { group: "Web", tone: "orange", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "three.js"] }, // [WEB]
   { group: "Design & productivity", tone: "sage", items: ["Adobe Photoshop", "Adobe Premiere Pro", "Figma", "Google Workspace"] },
   {
     group: "Professional",

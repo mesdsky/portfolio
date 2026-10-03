@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin, DrawSVGP
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 
 // Progressive-enhancement layer: everything is readable without it.
-// Declarative hooks: data-hero, data-chars, data-lines, data-reveal, data-stagger, data-words, data-count,
+// Declarative hooks: data-hero, data-chars, data-lines, data-reveal, data-stagger, data-typewriter, data-count,
 // data-draw, data-stamp, data-speed, data-tilt, data-magnetic, data-drag, data-float, data-cursor,
 // data-clock, data-copy, data-progress-*.
 export function Motion() {
@@ -91,10 +91,13 @@ export function Motion() {
           const counter = { v: 0 };
           const count = preloader.querySelector(".preloader-count")!;
           intro
-            .to(counter, { v: 100, duration: 1.1, ease: "power2.inOut", onUpdate: () => (count.textContent = `${Math.round(counter.v)}%`) })
-            .to(".battery-fill", { width: "100%", duration: 1.1, ease: "power2.inOut" }, 0)
-            .to(".preloader-inner", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, "+=0.1")
-            .to(preloader, { yPercent: -100, duration: 0.8, ease: "expo.inOut" });
+            .from(".boot-line", { opacity: 0, duration: 0.01, stagger: 0.2 })
+            .to(counter, { v: 100, duration: 1.2, ease: "power2.inOut", onUpdate: () => (count.textContent = `${Math.round(counter.v)}%`) }, 0.15)
+            .to(".preloader-bar i", { width: "100%", duration: 1.2, ease: "power2.inOut" }, 0.15)
+            // CRT power-off: the picture collapses to a hot line, then a dot
+            .to(".preloader-screen", { scaleY: 0.004, filter: "brightness(3)", duration: 0.3, ease: "power3.in" }, "+=0.15")
+            .to(".preloader-screen", { scaleX: 0, duration: 0.2, ease: "power3.in" })
+            .to(preloader, { opacity: 0, duration: 0.45, ease: "power1.out" });
         }
         intro
           .to(chars.flatMap((s) => s.chars), { yPercent: 0, rotate: 0, duration: 1, ease: "expo.out", stagger: 0.035 }, "-=0.35")
@@ -137,13 +140,28 @@ export function Motion() {
           })
         );
 
-        // ---------- manifesto: words ink in as you read ----------
-        $$("[data-words]").forEach((el) => {
-          const split = new SplitText(el, { type: "words", wordsClass: "word", smartWrap: true });
-          gsap.fromTo(split.words, { opacity: 0.14 }, {
-            opacity: 1, ease: "none", stagger: 0.1,
-            scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true },
-          });
+        // ---------- manifesto: typed out as you scroll (and un-typed scrolling back) ----------
+        // Chars keep their space while hidden, so lines never reflow; a zero-width caret hops after the last char.
+        $$("[data-typewriter]").forEach((el) => {
+          const split = new SplitText(el, { type: "words,chars", wordsClass: "word", charsClass: "tchar", smartWrap: true });
+          const chars = split.chars as HTMLElement[];
+          const caret = document.createElement("span");
+          caret.className = "type-caret";
+          caret.setAttribute("aria-hidden", "true");
+          gsap.set(chars, { visibility: "hidden" });
+          // Each char's share of the scroll: slight jitter for a human rhythm, a longer beat after punctuation.
+          let sum = 0;
+          const at = chars.map((c) => (sum += 1 + Math.random() * 0.8 + (/[,.—]/.test(c.textContent || "") ? 6 : 0)));
+          let shown = 0;
+          const apply = (p: number) => {
+            let n = 0;
+            while (n < chars.length && at[n] <= p * sum) n++;
+            for (; shown < n; shown++) chars[shown].style.visibility = "visible";
+            for (; shown > n; shown--) chars[shown - 1].style.visibility = "hidden";
+            if (n) chars[n - 1].after(caret); else chars[0].before(caret);
+          };
+          const st = ScrollTrigger.create({ trigger: el, start: "top 80%", end: "bottom 45%", onUpdate: (s) => apply(s.progress) });
+          apply(st.progress); // reloaded mid-page: show what's already been scrolled past
         });
 
         // ---------- counters ----------

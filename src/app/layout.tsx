@@ -1,35 +1,47 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, DM_Serif_Display, Barlow_Condensed } from "next/font/google";
+import { Archivo, Fraunces, Space_Mono, Special_Elite, VT323 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Archivo: the wide "bureau signage" display (wdth 125) for headlines.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Fraunces: 70s soft serif (Cooper/Windsor lineage). Roman for body copy, wonky italic for accent words.
+const serif = Fraunces({
+  variable: "--font-serif",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
 });
 
-const displaySerif = DM_Serif_Display({
-  variable: "--font-display",
+// Typewriter face for the typed "Subject profile" statement.
+const typewriter = Special_Elite({
+  variable: "--font-type",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
 });
 
-const condensed = Barlow_Condensed({
-  variable: "--font-condensed",
+const mono = Space_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "700"],
+});
+
+// Phosphor terminal text: preloader, ticker, readouts only.
+const crt = VT323({
+  variable: "--font-crt",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6edd6" },
-    { media: "(prefers-color-scheme: dark)", color: "#1f1712" },
+    { media: "(prefers-color-scheme: light)", color: "#ece1c8" },
+    { media: "(prefers-color-scheme: dark)", color: "#140e0a" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -39,7 +51,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nabilhaniyazafri.vercel.app"),
   title: "Nabil Haniya Zafri — Electrical Engineering, Universitas Indonesia",
   description:
-    "Portfolio of Nabil Haniya Zafri, Electrical Engineering undergraduate at Universitas Indonesia (GPA 3.71/4.00). Vice Head of R&D at IME FTUI and co-author of Eco-Power from Waste, a Microbial Fuel Cell concept awarded Favorable Idea at the Innovation Idea Competition 2025 by PT Pertamina Hulu Energi.",
+    "Portfolio of Nabil Haniya Zafri, Electrical Engineering undergraduate at Universitas Indonesia (GPA 3.64/4.00). Vice Head of R&D at IME FTUI and co-author of Eco-Power from Waste, a Microbial Fuel Cell concept awarded Favorable Idea at the Innovation Idea Competition 2025 by PT Pertamina Hulu Energi.",
   keywords: [
     "Nabil Haniya Zafri",
     "Teknik Elektro UI",
@@ -48,6 +60,8 @@ export const metadata: Metadata = {
     "Microbial Fuel Cell",
     "Eco-Power from Waste",
     "MAN 2 Jakarta Robotics",
+    "Landing page developer",
+    "Next.js web developer Indonesia",
   ],
   authors: [{ name: "Nabil Haniya Zafri", url: "https://www.linkedin.com/in/nabilhaniyazafri" }],
   creator: "Nabil Haniya Zafri",
@@ -111,7 +125,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       // Font variables must live on <html>: the :root tokens in globals.css reference them.
-      className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} ${condensed.variable}`}
+      className={`${archivo.variable} ${serif.variable} ${typewriter.variable} ${mono.variable} ${crt.variable}`}
     >
       <head>
         <script
