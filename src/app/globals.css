@@ -872,6 +872,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 26px; border-radius
 .section-orange .file-tab span { background: #1a0f08; color: var(--sec-bg); }
 .section-orange .file-tab::after { background: #1a0f08; }
 .awards { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); perspective: 1000px; }
+@media (min-width: 64rem) { .awards { grid-template-columns: repeat(2, 1fr); } } /* four awards: 2x2, no orphan */
 .award {
   position: relative; display: grid; gap: 0.6rem; align-content: start; min-height: 20rem;
   container-type: inline-size; /* .award-mark sizes off the card width */

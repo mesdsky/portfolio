@@ -317,7 +317,7 @@ export default function Home() {
         <section className="section section-orange" id="recognition">
           <div className="container-page">
             <SectionHead num="05" label="Recognition" title={<>Proof, <span className="ital">on paper.</span></>}>
-              One innovation award at university; robotics podiums at two competitions with the team I led in high school.
+              Two innovation awards at university; robotics podiums at two competitions with the team I led in high school.
             </SectionHead>
             <div className="awards">
               {awards.map((a) => (

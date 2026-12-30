@@ -4,6 +4,8 @@
 //   [LIVE]  previous deployed site (nabilhaniyazafri.vercel.app)
 //   [IG]    instagram.com/nbl.zfr bio ("EE UI '24")
 //   [WEB]   live sites ordiva.my.id, adjaib-creation.vercel.app (freelance web work)
+//   [CERT]  UMS Health Innovation Hackathon 2026 certificate no. 030.2/TF-HIH/UMS/XII/2026; role as stated by Nabil
+//   [STL]   Power Systems Laboratory assistant selection, stage 3 report and individual follow-up, Dec 2026
 // Do not add anything that can't be traced to one of these.
 
 export const profile = {
@@ -77,6 +79,34 @@ export const experience: Role[] = [
     ],
   },
   {
+    // [CERT]
+    period: "2026",
+    org: "Team Side Quest UTS · UMS Health Innovation Hackathon",
+    title: "UI/UX Designer & Presenter · BAYLab AI",
+    kind: "Hackathon · 2nd place",
+    blurb:
+      "BAYLab AI is an assistant that helps laboratories screen and compare disinfectant formulations, built by a six-member team.",
+    points: [
+      "Designed the program's UI/UX, particularly its ERP system.",
+      "Helped prepare the training dataset and research the relevant regulations.",
+      "Represented the team as one of its presenters at the competition, where we won 2nd place.",
+    ],
+  },
+  {
+    // [STL]
+    period: "Dec 2026",
+    org: "Power Systems Laboratory · FTUI",
+    title: "Laboratory Assistant Candidate",
+    kind: "Selection",
+    blurb:
+      "Selection project: a simulation study of a fictional 150/20/0.4 kV power system in DIgSILENT PowerFactory.",
+    points: [
+      "Worked in a group on a network with three generators, four 150 kV substations and a 20 kV spindle distribution network.",
+      "Analysed load flow, IEC 60909 short circuit and five transient scenarios against Grid Code and SPLN limits.",
+      "In an individual follow-up, added parallel transformers and closed the 20 kV ring so that losing any single line or substation transformer left no load without supply.",
+    ],
+  },
+  {
     // [CV]
     period: "Jul 2025 — Oct 2025",
     org: "Elektro Charity by IME FTUI 2025 · Bogor",
@@ -125,6 +155,14 @@ export const experience: Role[] = [
 ];
 
 export const awards = [
+  {
+    // [CERT]
+    mark: "2nd",
+    title: "UMS Health Innovation Hackathon 2026",
+    by: "Universitas Muhammadiyah Surakarta",
+    note: "With team Side Quest UTS, for BAYLab AI.",
+    year: "2026",
+  },
   {
     // [CV] + [PAPER] (competition name / organiser)
     mark: "Favorable Idea",
@@ -175,9 +213,9 @@ export const sites = [
   },
 ];
 
-// [CV] skills; MATLAB/Simulink from [PAPER] + [LIVE]
+// [CV] skills; MATLAB/Simulink from [PAPER] + [LIVE]; PowerFactory from [STL]
 export const toolkit = [
-  { group: "Technical", tone: "orange", items: ["Arduino", "Proteus", "Microsoft Excel", "MATLAB / Simulink"] },
+  { group: "Technical", tone: "orange", items: ["Arduino", "Proteus", "Microsoft Excel", "MATLAB / Simulink", "DIgSILENT PowerFactory"] },
   { group: "Web", tone: "orange", items: ["Next.js", "React", "Tailwind CSS", "GSAP", "three.js"] }, // [WEB]
   { group: "Design & productivity", tone: "sage", items: ["Adobe Photoshop", "Adobe Premiere Pro", "Figma", "Google Workspace"] },
   {
